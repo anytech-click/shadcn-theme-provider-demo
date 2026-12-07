@@ -44,6 +44,7 @@ import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Wordmark } from "@/components/wordmark";
 
 const LazyRevenueChartCard = lazy(() => import("./revenue-chart-card"));
 
@@ -350,11 +351,14 @@ function App() {
       {/* Hero */}
       <div className="mx-auto max-w-5xl px-4 pt-16 pb-8">
         <div className="mb-10 text-center animate-fade-in-up">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="mx-auto mb-6 h-12 w-12" aria-hidden="true">
-            <rect width="256" height="256" fill="none" />
-            <line x1="208" y1="128" x2="128" y2="208" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="32" />
-            <line x1="192" y1="40" x2="40" y2="192" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="32" />
-          </svg>
+          <a
+            href="https://anytech.click"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mx-auto mb-6 block w-fit rounded-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <Wordmark className="size-12" />
+          </a>
           <h1 className="mb-3 text-4xl font-bold tracking-tight">
             Shadcn Theme Provider
           </h1>
@@ -365,7 +369,7 @@ function App() {
           </p>
           <div className="mt-5 flex items-center justify-center gap-3">
             <a
-              href="https://github.com/brokeboiflex/shadcn-theme-provider"
+              href="https://github.com/anytech-click/shadcn-theme-provider"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
@@ -445,10 +449,11 @@ function App() {
               id="other-projects-title"
               className="text-2xl font-semibold tracking-tight"
             >
-              Check out my other projects
+              More from Anytech
             </h2>
             <p className="mt-2 text-muted-foreground">
-              More open-source tools built for React and shadcn/ui.
+              Other open-source tools Anytech maintains for React and
+              shadcn/ui.
             </p>
           </div>
 
@@ -462,7 +467,7 @@ function App() {
             </CardHeader>
             <CardContent>
               <a
-                href="https://brokeboiflex.github.io/maily.cn/"
+                href="https://anytech-click.github.io/maily.cn/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonVariants({ variant: "outline" })}

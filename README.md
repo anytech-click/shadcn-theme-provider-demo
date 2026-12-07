@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# shadcn-theme-provider demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The live showcase for [`shadcn-theme-provider`](https://github.com/anytech-click/shadcn-theme-provider),
+maintained by [Anytech](https://anytech.click).
 
-Currently, two official plugins are available:
+**[Open the demo](https://anytech-click.github.io/shadcn-theme-provider-demo/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A page of shadcn/ui components (a chart, forms, cards, buttons, badges) that
+switches mode (light, dark, system) and palette independently at runtime. It is
+a client-only React app built with Vite, Tailwind CSS v4 and shadcn/ui on Base UI.
 
-## React Compiler
+## How it uses the provider
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/theme.ts` holds the provider options in a React-free module: the palette
+  map, `defaultMode: "light"` and the default palette.
+- `vite.config.ts` imports those options and inlines `getThemeScript()` from
+  `shadcn-theme-provider/script` into the top of `<head>`, so the stored mode
+  and palette apply before the first paint. Before it, a small script picks a
+  random palette on a visitor's first visit.
+- `src/main.tsx` passes the same options to `<ThemeProvider>` and preloads every
+  palette stylesheet so switching is instant.
+- `src/App.tsx` reads and changes the theme with `useTheme()`.
+- `src/index.css` imports `shadcn-theme-provider/tailwind.css`, the Tailwind v4
+  token bridge.
 
-## Expanding the ESLint configuration
+The palettes are plain CSS files in `public/themes/`: `anytech`, `default`
+(shadcn's neutral theme), `ocean`, `rose`, `candy land` and `neo brutalism`. To
+add one, drop a file with `:root` and `.dark` variables there and register it
+in `src/theme.ts`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run it locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requires Node.js and npm.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev      # development server
+npm run build    # type-check and build to dist/
+npm run preview  # serve the build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app is served under `/shadcn-theme-provider-demo/` (the `base` in
+`src/theme.ts`), matching its GitHub Pages path.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Deployment
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub
+Pages on every push to `master`.
+
+## License
+
+No license file is included in this repository. The library it demonstrates is
+[MIT licensed](https://github.com/anytech-click/shadcn-theme-provider/blob/master/LICENSE).

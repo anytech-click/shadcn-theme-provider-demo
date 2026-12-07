@@ -6,6 +6,7 @@ export const base = "/shadcn-theme-provider-demo/"
 
 export const themeOptions = {
   themes: {
+    anytech: `${base}themes/anytech.css`,
     default: `${base}themes/default.css`,
     ocean: `${base}themes/ocean.css`,
     rose: `${base}themes/rose.css`,
@@ -13,7 +14,7 @@ export const themeOptions = {
     "neo brutalism": `${base}themes/neo-brutalism.css`,
   },
   defaultMode: "light",
-  defaultPalette: "default",
+  defaultPalette: "anytech",
   paletteStorageKey: "shadcn-theme-palette",
 } satisfies ThemeOptions
 
